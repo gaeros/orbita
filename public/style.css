@@ -150,36 +150,6 @@ h2 { font-size:clamp(2rem,4.3vw,4.5rem) }
 .orbita-header .language-switch {width:auto;min-height:36px;margin-left:auto;padding:4px 8px;font:700 .82rem D-DIN,sans-serif;background:#111b;color:white;border:1px solid #888;border-radius:0}
 .orbita-header .clock {margin-left:0}
 @media(max-width:760px){.orbita-header .menu-toggle{order:2}.orbita-header .language-switch{margin-left:auto}}
-
-/* Allineamenti comuni al calendario e alle schede tecniche. */
-:root { --reading-width:min(90%,1250px); --muted:#bbb }
-.hero { min-height:100svh }
-.feature { padding-bottom:clamp(54px,9svh,100px) }
-.heading { margin:clamp(40px,6vw,84px) 0 24px }
-.month { background:transparent; border-block:1px solid var(--line); padding:12px 0; letter-spacing:.1em }
-.day,.time,.vehicle-panel dd { font-variant-numeric:tabular-nums }
-.vehicle-intro { width:var(--reading-width); max-width:none; padding:clamp(48px,7vw,100px) 0; margin-inline:auto; text-wrap:pretty; font-size:clamp(19px,2vw,32px); line-height:1.35; padding-inline-end:min(26vw,360px) }
-.vehicle-brief { width:var(--reading-width); margin:auto; border-top:1px solid var(--line) }
-.vehicle-brief .vehicle-panel { width:auto; margin:0; padding:clamp(32px,5vw,72px) 0; display:grid; grid-template-columns:1fr 1fr; gap:8px 8% }
-.vehicle-brief .kicker { grid-column:1/-1;color:var(--muted) }
-.vehicle-brief h2 {margin:0}
-.vehicle-brief dl div {padding:18px 0}
-.vehicle-page footer { width:var(--reading-width); min-height:90px; align-items:center }
-.vehicle-page footer a {text-underline-offset:4px}
-.vehicle-page footer>a {display:inline-flex;align-items:center;min-height:44px}
-.slide-dots button {width:36px}
-@media(hover:hover){.vehicle-options button:hover,.vehicle-page footer a:hover,.space-trigger:hover {color:white;text-decoration:underline;text-underline-offset:5px}}
-@media(prefers-reduced-motion:no-preference){
-  [data-enter] { animation:orbita-enter .45s cubic-bezier(.22,.68,.29,1) both }
-  @keyframes orbita-enter { from {opacity:0;transform:translateY(8px)} to {opacity:1;transform:none} }
-}
-@media(max-width:700px){
-  .vehicle-intro {padding-inline-end:0}
-  .vehicle-brief .vehicle-panel {grid-template-columns:1fr;gap:12px}
-  .slide-dots button {width:44px}
-  .row .when {min-width:0}
-  .hero .actions {align-items:stretch}
-}
 .orbita-diagram {position:absolute;right:14%;height:84%;width:35%;top:8%;pointer-events:none}
 .original-cover {position:relative;isolation:isolate;background:radial-gradient(ellipse at 76% 50%,#292d31 0%,#101214 38%,#030303 72%)}
 .original-cover .orbita-diagram {z-index:-1}

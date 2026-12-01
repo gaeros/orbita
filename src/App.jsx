@@ -34,7 +34,7 @@ function Featured({launch}){
   const date=launch && (dated(launch)?format(launch.net,{weekday:'long',day:'numeric',month:'long',year:'numeric'}):period(launch));
   return <section className="hero" aria-labelledby="featured">
     <OrbitalFilm/>
-    <div className="feature" data-enter><div className="kicker"><i/> {t("Prossimo lancio")}</div>
+    <div className="feature"><div className="kicker"><i/> {t("Prossimo lancio")}</div>
       <h1 id="featured">{launch?mission(launch):t('Calendario lanci')}</h1>
       <p id="featuremeta">{launch && launch.provider+' / '+launch.rocket}</p>
       <p id="featuredate">{date||t('Nessun lancio disponibile')}{launch && dated(launch) && <strong>{timing(launch)} · {t("Ora di Roma")}</strong>}</p>
@@ -69,7 +69,7 @@ function Calendar({items}){
     setOperator(value);
     if(!items.some(x=>(!value||x.provider===value)&&x.rocket===rocket))setRocket('');
   }
-  return <section id="calendario"><div className="heading"><h2>{t("Calendario dei lanci")}</h2></div>
+  return <section id="calendario"><div className="heading"><div className="kicker">{t("Programma di volo")}</div><h2>{t("Calendario dei lanci")}<span>.</span></h2></div>
     <div className="filters"><label>{t("Operatore")}<select ref={operatorRef} id="provider" value={activeOperator} onChange={e=>changeOperator(e.target.value)}>
       <option value="">{t("Tutti gli operatori")}</option>{operators.map(v=><option key={v}>{v}</option>)}</select></label>
       <label>{t("Vettore")}<select id="rocket" value={activeRocket} onChange={e=>setRocket(e.target.value)}>

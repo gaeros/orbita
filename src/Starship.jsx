@@ -7,11 +7,11 @@ import {createRoot} from 'react-dom/client';
 import {Header} from './Header';
 import {falcon,starship,glenn,shepard} from './vehicles';
 
-function Chapter({chapter,brief=false}){
+function Chapter({chapter}){
   const [selected,setSelected]=useState(0);
-  const [label,image,description,stats]=chapter.slides[selected];
-  return <section className={brief?"vehicle-brief":"vehicle-chapter"}>
-    {!brief && <Diagram shape={chapter.title.includes("Merlin")?"engine":shapes[vehicle.slug]}/>}
+  const [label,,description,stats]=chapter.slides[selected];
+  return <section className="vehicle-chapter">
+    <Diagram shape={chapter.title.includes("Merlin")?"engine":shapes[vehicle.slug]}/>
     <div className="vehicle-panel">
       <p className="kicker">{t(chapter.title)}</p><h2>{t(label)}</h2>
       {chapter.slides.length>1 && <div role="group" aria-label={t(chapter.title)} className="vehicle-options">
@@ -33,11 +33,11 @@ function VehiclePage(){
   return <><a className="skip" href="#veicolo">{t("Vai alla scheda tecnica")}</a><Header vehicle={vehicle.slug}/>
     <main id="veicolo" className="vehicle-page">
       <section className="vehicle-cover original-cover"><Diagram shape={shapes[vehicle.slug]}/>
-        <div data-enter><h1>{vehicle.name}</h1><p>{t(vehicle.subtitle)}</p></div>
+        <div><h1>{vehicle.name}</h1><p>{t(vehicle.subtitle)}</p></div>
         <a href="#panoramica" aria-label={t("Vai alla panoramica")}><span aria-hidden="true">⌄</span></a>
       </section>
       <p id="panoramica" className="vehicle-intro">{t(vehicle.intro)}</p>
-      {vehicle.sections.map((chapter,i)=>vehicle===starship && i===0 ? <SystemCarousel key={chapter.title} chapter={chapter}/> : <Chapter key={chapter.title} chapter={chapter} brief={blue}/>)}
+      {vehicle.sections.map((chapter,i)=>vehicle===starship && i===0 ? <SystemCarousel key={chapter.title} chapter={chapter}/> : <Chapter key={chapter.title} chapter={chapter}/>)}
       <footer><span>{t("Dati tecnici")} · <a href={source}>{blue?'Blue Origin':'SpaceX'}</a></span>
         <a href={'./'+other.slug+'.html'}>{t("Scopri")} {other.name}</a><a href={blue?'./?operatore=blue-origin#calendario':'./#calendario'}>{t("Calendario lanci")}</a><LegalLinks/></footer>
     </main></>;
