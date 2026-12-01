@@ -1,4 +1,4 @@
-import {Diagram} from './Diagram';
+import {Diagram,useRotation} from './Diagram';
 import {t} from './i18n';
 import {useEffect,useRef,useState} from 'react';
 import {starshipClips} from './media';
@@ -6,7 +6,7 @@ import {starshipClips} from './media';
 export function SystemCarousel({chapter}){
   const [index,setIndex]=useState(0);
   const [vacuum,setVacuum]=useState(false);
-  const [paused,setPaused]=useState(()=>matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const [paused,setPaused]=useRotation();
   const [visible,setVisible]=useState(false);
   const section=useRef(null), touch=useRef(null), player=useRef(null);
   const slides=chapter.slides;
@@ -17,10 +17,7 @@ export function SystemCarousel({chapter}){
   useEffect(()=>{
     const observer=new IntersectionObserver(([entry])=>setVisible(entry.isIntersecting));
     observer.observe(section.current);
-    const preference=matchMedia('(prefers-reduced-motion: reduce)');
-    const change=()=>setPaused(preference.matches);
-    preference.addEventListener('change',change);
-    return ()=>{observer.disconnect();preference.removeEventListener('change',change);};
+    return ()=>observer.disconnect();
   },[]);
   useEffect(()=>{
     const video=player.current;
@@ -43,7 +40,7 @@ export function SystemCarousel({chapter}){
     onTouchEnd={e=>{if(!touch.current)return;const x=e.changedTouches[0].clientX-touch.current[0],y=e.changedTouches[0].clientY-touch.current[1];touch.current=null;if(Math.abs(x)>55 && Math.abs(x)>Math.abs(y)*1.5)go(index+(x<0?1:-1));}}>
     {footage
       ? <video key={footage.path} ref={player} className="vehicle-art archive-footage" src={footage.path} poster={footage.poster} muted loop playsInline preload="none" aria-hidden="true"/>
-      : <Diagram shape={image==="raptor"?"engine":image} animated paused={paused||!visible}/>}
+      : <Diagram shape={clip==='rvac'?'vacuum':image==='raptor'?'engine':image} paused={paused}/>}
     <div className="vehicle-panel" aria-live="polite">
       <h2>{t(title)}</h2>
       {image==='raptor' && <div className="vehicle-options" role="group" aria-label={t("Versione del motore")}>

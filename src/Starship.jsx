@@ -1,4 +1,4 @@
-import {Diagram} from './Diagram';
+import {Diagram,useRotation} from './Diagram';
 import {LegalLinks} from './LegalLinks';
 import {t,locale,useLanguage,setLanguage} from './i18n';
 import {SystemCarousel} from './SystemCarousel';
@@ -10,9 +10,13 @@ import {photos} from './media';
 
 function Chapter({chapter}){
   const [selected,setSelected]=useState(0);
-  const [label,,description,stats]=chapter.slides[selected];
+  const [paused,setPaused]=useRotation();
+  const [label,detail,description,stats]=chapter.slides[selected];
+  const model=chapter.title==='Motori Merlin'?(detail==='stage2'?'vacuum':'engine'):(falconDetails[detail]||shapes[vehicle.slug]);
+  const control=t(paused?'Avvia rotazione':'Pausa rotazione');
   return <section className="vehicle-chapter">
-    <Diagram shape={chapter.title.includes("Merlin")?"engine":shapes[vehicle.slug]}/>
+    <Diagram shape={model} paused={paused}/>
+    <button className="rotation-toggle" aria-label={control} title={control} onClick={()=>setPaused(!paused)}>{paused?'▷':'Ⅱ'}</button>
     <div className="vehicle-panel">
       <p className="kicker">{t(chapter.title)}</p><h2>{t(label)}</h2>
       {chapter.slides.length>1 && <div role="group" aria-label={t(chapter.title)} className="vehicle-options">
@@ -24,6 +28,7 @@ function Chapter({chapter}){
     </div>
   </section>;
 }
+const falconDetails={stage1:'stage1',stage2:'stage2',interstage:'interstage',fairing:'fairing',dragon:'dragon'};
 const shapes={'falcon-9':'falcon',starship:'stack','new-glenn':'glenn','new-shepard':'shepard'};
 const vehicle=[falcon,starship,glenn,shepard].find(v=>location.pathname.endsWith('/'+v.slug+'.html')) || starship;
 const blue=vehicle===glenn || vehicle===shepard;

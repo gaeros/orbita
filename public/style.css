@@ -158,8 +158,7 @@ h2 { font-size:clamp(2rem,4.3vw,4.5rem) }
 .vehicle-cover-photo {position:absolute;inset:0 0 0 auto;z-index:-2;width:70%;height:100%;object-fit:cover;object-position:center}
 .system-carousel .archive-footage {left:auto;width:72%;object-fit:contain;object-position:right center}
 .vehicle-chapter>.orbita-diagram {z-index:-1}
-.rotating {animation:orbita-turn 12s linear infinite}
-@keyframes orbita-turn {0%,100%{transform:perspective(900px) rotateY(-38deg)}50%{transform:perspective(900px) rotateY(38deg)}}
+.vehicle-chapter:has(.orbita-diagram) .rotation-toggle {z-index:1}
 .legal-links {flex-basis:100%;border-top:1px solid #383838;padding:18px 0;display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .privacy {width:min(90%,740px);margin:auto;padding:calc(var(--navbar-height) + 54px) 0 20px}.privacy h1 {font-size:clamp(2.8rem,7vw,5rem)}.privacy h2 {font-size:1.55rem;margin:2rem 0 .7rem}.privacy p {margin:.8rem 0}.privacy footer{width:100%}
 @media(max-width:700px){
