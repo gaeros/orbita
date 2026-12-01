@@ -17,3 +17,5 @@ Apri [Orbita in locale](http://127.0.0.1:4174/). La build genera il sito statico
 ## Privacy e crediti
 
 La pagina `privacy.html` raccoglie l’informativa e i crediti. Prima di pubblicare il sito, completa i recapiti del titolare e verifica le condizioni del servizio di hosting scelto.
+
+Le foto e i filmati in `public/media/` mantengono le licenze indicate nei [crediti dei media](src/media.js). Le licenze si applicano ai rispettivi file, compresi gli estratti e i fotogrammi di anteprima.

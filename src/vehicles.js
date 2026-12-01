@@ -1,5 +1,5 @@
 export const falcon = {
-  name:'Falcon 9',slug:'falcon-9',cover:'./vehicles/f9.jpg',
+  name:'Falcon 9',slug:'falcon-9',
   subtitle:'Il primo razzo orbitale con un primo stadio riutilizzabile.',
   intro:'Falcon 9 porta satelliti e capsule Dragon in orbita. Il primo stadio compie la parte iniziale della salita e può atterrare per volare di nuovo. Il secondo accompagna il carico fino all’orbita richiesta.',
   sections:[
@@ -22,7 +22,7 @@ export const falcon = {
 };
 
 export const starship = {
-  name:'Starship',slug:'starship',cover:'./starship.jpg',
+  name:'Starship',slug:'starship',
   subtitle:'Un sistema di trasporto per l’orbita terrestre, la Luna e Marte.',
   intro:'Starship è il nome della nave e dell’intero sistema di lancio. SpaceX progetta entrambi gli stadi per il recupero e il riutilizzo. I dati si riferiscono alla configurazione illustrata nella scheda ufficiale.',
   sections:[
@@ -41,13 +41,13 @@ export const starship = {
 };
 
 export const glenn={
-  name:'New Glenn',slug:'new-glenn',cover:'./vehicles/new-glenn.jpg',
+  name:'New Glenn',slug:'new-glenn',
   subtitle:'Il vettore orbitale di Blue Origin.',
   intro:'New Glenn porta satelliti e altri carichi in orbita. Il primo stadio è progettato per il recupero e il riutilizzo.',
   sections:[{title:'Configurazione',slides:[['I due stadi','new-glenn','Sette motori BE-4 alimentano il primo stadio. Il secondo utilizza due BE-3U a idrogeno liquido per portare il carico verso la sua destinazione.',[['Diametro della carenatura','7 m'],['Carico in orbita bassa','45 t']]]]}]
 };
 export const shepard={
-  name:'New Shepard',slug:'new-shepard',cover:'./vehicles/new-shepard.jpg',
+  name:'New Shepard',slug:'new-shepard',
   subtitle:'Il sistema suborbitale di Blue Origin.',
   intro:'New Shepard trasporta persone ed esperimenti oltre i 100 chilometri di quota. Durante il volo, la capsula si separa dal booster e offre alcuni minuti di microgravità.',
   sections:[{title:'Il volo',slides:[['Capsula e booster','new-shepard','La capsula pressurizzata torna a terra con i paracadute. Il booster riaccende il motore BE-3PM per atterrare verticalmente.',[['Posti nella capsula','6'],['Durata tipica','11 minuti']]]]}]

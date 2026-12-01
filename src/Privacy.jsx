@@ -3,6 +3,7 @@ import {useEffect} from 'react';
 import {Header} from './Header';
 import {LegalLinks} from './LegalLinks';
 import {useLanguage} from './i18n';
+import {photos,starshipClips} from './media';
 
 function Privacy(){
   const en=useLanguage()==='en';
@@ -28,6 +29,12 @@ function Privacy(){
       <ul><li>{say('Calendario e orari: ','Launch schedule: ')}<a href="https://thespacedevs.com/llapi">The Space Devs · Launch Library 2</a>.</li>
       <li>{say('Video di apertura: estratto senza audio da ','Opening film: a silent excerpt from ')}<a href="https://images.nasa.gov/details/jsc2022m000270_Orion_First_Imagery_Timelapse_and_Original_221117">First Imagery of Earth From Orion Spacecraft</a> (NASA / Johnson Space Center, 2022).</li>
       <li>{say('Schemi illustrativi originali di Orbita, non in scala. Nomi e marchi identificano i rispettivi veicoli e operatori.','Original Orbita illustrations, not to scale. Names and trademarks identify the respective vehicles and operators.')}</li>
+      {Object.values(photos).map(asset=><li key={asset.path}>
+        <a href={asset.source}>{asset.title}</a> · {asset.credit} · <a href={asset.terms}>{asset.licence}</a> · {say('foto ridimensionata e compressa','photo resized and compressed')}.
+      </li>)}
+      {Object.values(starshipClips).map(asset=><li key={asset.path}>
+        <a href={asset.source}>{asset.title}</a> · {asset.credit} · <a href={asset.terms}>{asset.licence}</a> · {say('estratto ridimensionato e senza audio, con fotogramma di anteprima','resized silent excerpt with a preview frame')}.
+      </li>)}
       <li>D-DIN · Datto Inc. · <a href="./fonts/OFL.txt">SIL Open Font License</a>.</li>
       <li>React, React DOM, Scheduler · <a href="./react-licenses.txt">MIT License</a>.</li></ul>
       <footer><a href="./">{say('Torna al calendario','Back to the calendar')}</a><LegalLinks/></footer>

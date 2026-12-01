@@ -1,11 +1,11 @@
 import {useEffect, useState} from 'react';
 import {normalize} from './launches';
 
-const cacheKey = 'orbita-schedule-v4';
+const cacheKey = 'orbita-schedule-v6';
 const endpoint = 'https://ll.thespacedevs.com/2.3.0/launches/upcoming/?limit=50&mode=detailed';
 function readCache(){
   try {
-    for(const old of ['orbita-schedule-v1','orbita-schedule-v2','orbita-schedule-v3']) localStorage.removeItem(old);
+    for(const old of ['orbita-schedule-v1','orbita-schedule-v2','orbita-schedule-v3','orbita-schedule-v4','orbita-schedule-v5']) localStorage.removeItem(old);
     const saved = JSON.parse(localStorage.getItem(cacheKey));
     if(Array.isArray(saved?.items)) return saved;
   } catch {}

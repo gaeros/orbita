@@ -6,6 +6,7 @@ import {useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {Header} from './Header';
 import {falcon,starship,glenn,shepard} from './vehicles';
+import {photos} from './media';
 
 function Chapter({chapter}){
   const [selected,setSelected]=useState(0);
@@ -32,7 +33,8 @@ function VehiclePage(){
   useLanguage();
   return <><a className="skip" href="#veicolo">{t("Vai alla scheda tecnica")}</a><Header vehicle={vehicle.slug}/>
     <main id="veicolo" className="vehicle-page">
-      <section className="vehicle-cover original-cover"><Diagram shape={shapes[vehicle.slug]}/>
+      <section className="vehicle-cover photo-cover">
+        <img className="vehicle-cover-photo" src={photos[vehicle.slug].path} alt=""/>
         <div><h1>{vehicle.name}</h1><p>{t(vehicle.subtitle)}</p></div>
         <a href="#panoramica" aria-label={t("Vai alla panoramica")}><span aria-hidden="true">⌄</span></a>
       </section>

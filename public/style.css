@@ -151,12 +151,20 @@ h2 { font-size:clamp(2rem,4.3vw,4.5rem) }
 .orbita-header .clock {margin-left:0}
 @media(max-width:760px){.orbita-header .menu-toggle{order:2}.orbita-header .language-switch{margin-left:auto}}
 .orbita-diagram {position:absolute;right:14%;height:84%;width:35%;top:8%;pointer-events:none}
-.original-cover {position:relative;isolation:isolate;background:radial-gradient(ellipse at 76% 50%,#292d31 0%,#101214 38%,#030303 72%)}
-.original-cover .orbita-diagram {z-index:-1}
-.original-cover>div {justify-self:start;text-align:left;max-width:55%}
+.photo-cover {isolation:isolate;background:#060606}
+.hero:has(.film-credit:not(.archive-credit)) .archive-credit {display:none}
+.photo-cover::before {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#000 24%,#0007 60%,transparent),linear-gradient(0deg,#0009,transparent 58%)}
+.photo-cover>div {justify-self:start;text-align:left;max-width:100%}
+.vehicle-cover-photo {position:absolute;inset:0 0 0 auto;z-index:-2;width:70%;height:100%;object-fit:cover;object-position:center}
+.system-carousel .archive-footage {left:auto;width:72%;object-fit:contain;object-position:right center}
 .vehicle-chapter>.orbita-diagram {z-index:-1}
 .rotating {animation:orbita-turn 12s linear infinite}
 @keyframes orbita-turn {0%,100%{transform:perspective(900px) rotateY(-38deg)}50%{transform:perspective(900px) rotateY(38deg)}}
 .legal-links {flex-basis:100%;border-top:1px solid #383838;padding:18px 0;display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .privacy {width:min(90%,740px);margin:auto;padding:calc(var(--navbar-height) + 54px) 0 20px}.privacy h1 {font-size:clamp(2.8rem,7vw,5rem)}.privacy h2 {font-size:1.55rem;margin:2rem 0 .7rem}.privacy p {margin:.8rem 0}.privacy footer{width:100%}
-@media(max-width:700px){.vehicle-chapter>.orbita-diagram{position:relative;display:block;inset:auto;width:100%;height:38svh}.original-cover .orbita-diagram{right:2%;opacity:.65}.original-cover>div{max-width:80%}}
+@media(max-width:700px){
+  .vehicle-chapter>.orbita-diagram{position:relative;display:block;inset:auto;width:100%;height:38svh}
+  .vehicle-cover-photo,.system-carousel .archive-footage{width:100%}
+  .photo-cover::before{background:linear-gradient(0deg,#000b,transparent 80%),linear-gradient(90deg,#0008,transparent 75%)}
+  .system-carousel .archive-footage{object-position:center}
+}

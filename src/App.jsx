@@ -5,6 +5,7 @@ import {Fragment,useEffect,useRef,useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {format,period,timing,dated,exact} from './launches';
 import {useSchedule} from './useSchedule';
+import {photos} from './media';
 
 const mission = x => x.mission==='Unknown Payload'?t('Carico da annunciare'):x.mission;
 const choices = (items,key) => [...new Set(items.map(x=>x[key]))].sort((a,b)=>a.localeCompare(b,locale()));
@@ -33,6 +34,8 @@ function OrbitalFilm(){
 function Featured({launch}){
   const date=launch && (dated(launch)?format(launch.net,{weekday:'long',day:'numeric',month:'long',year:'numeric'}):period(launch));
   return <section className="hero" aria-labelledby="featured">
+    <figure className="launch-archive"><img src={photos['falcon-9'].path} alt=""/></figure>
+    <span className="film-credit archive-credit">{photos['falcon-9'].title} · {photos['falcon-9'].credit}</span>
     <OrbitalFilm/>
     <div className="feature"><div className="kicker"><i/> {t("Prossimo lancio")}</div>
       <h1 id="featured">{launch?mission(launch):t('Calendario lanci')}</h1>
